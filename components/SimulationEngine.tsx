@@ -7,6 +7,7 @@ import { QuickConfirm } from './acts/QuickConfirm'
 import { ReadConfirm } from './acts/ReadConfirm'
 import { TypeConfirm } from './acts/TypeConfirm'
 import { UndoToast } from './UndoToast'
+import { TransparencyTimeline } from './TransparencyTimeline'
 
 const initialState: SimulationState = {
   scenario: null,
@@ -125,10 +126,8 @@ export function SimulationEngine({ scenarioId }: SimulationEngineProps) {
   if (state.phase === 'complete') {
     return (
       <div className="space-y-12">
-        {/* TransparencyTimeline and PatternGlossary — wired in Tasks 7 and 8 */}
-        <div className="text-[#64748b] text-sm text-center py-8">
-          Session complete — implement timeline in Task 7
-        </div>
+        <TransparencyTimeline history={state.history} scenarioId={scenarioId} />
+        {/* PatternGlossary — Task 8 */}
       </div>
     )
   }
