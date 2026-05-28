@@ -127,7 +127,7 @@ export function SimulationEngine({ scenarioId }: SimulationEngineProps) {
   if (state.phase === 'complete') {
     return (
       <div className="space-y-12">
-        <TransparencyTimeline history={state.history} scenarioId={scenarioId} />
+        <TransparencyTimeline history={state.history} />
         <PatternGlossary />
       </div>
     )

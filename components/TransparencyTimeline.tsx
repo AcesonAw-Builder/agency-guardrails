@@ -1,4 +1,4 @@
-import type { ActRecord, ScenarioId } from '@/lib/types'
+import type { ActRecord } from '@/lib/types'
 
 const OUTCOME_CONFIG = {
   allowed: {
@@ -41,10 +41,9 @@ const STAKES_LABELS: Record<string, string> = {
 
 interface TransparencyTimelineProps {
   history: ActRecord[]
-  scenarioId: ScenarioId
 }
 
-export function TransparencyTimeline({ history, scenarioId }: TransparencyTimelineProps) {
+export function TransparencyTimeline({ history }: TransparencyTimelineProps) {
   const allowedCount = history.filter(r => r.outcome === 'allowed' || r.outcome === 'undone').length
   const cancelledCount = history.filter(r => r.outcome === 'cancelled').length
 
