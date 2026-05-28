@@ -3,6 +3,8 @@
 import { useReducer, useEffect } from 'react'
 import type { SimulationState, SimulationAction, ScenarioId } from '@/lib/types'
 import { SCENARIOS } from '@/lib/scenarios'
+import { QuickConfirm } from './acts/QuickConfirm'
+import { UndoToast } from './UndoToast'
 
 const initialState: SimulationState = {
   scenario: null,
@@ -155,14 +157,34 @@ export function SimulationEngine({ scenarioId }: SimulationEngineProps) {
 
       {/* Current act — act components wired in Tasks 4-6 */}
       {state.actState === 'pending' && (
-        <div className="bg-[#1e293b] border border-[#334155] rounded-xl p-4 text-[#94a3b8] text-sm">
-          Act {state.currentAct} placeholder — implement act components in Tasks 4–6
-        </div>
+        <>
+          {currentAct.pattern === 'quick-confirm' && (
+            <QuickConfirm
+              act={currentAct}
+              scenario={scenario}
+              onConfirm={() => dispatch({ type: 'CONFIRM_ACT', payload: { act: currentAct } })}
+              onCancel={() => dispatch({ type: 'CANCEL_ACT', payload: { act: currentAct } })}
+            />
+          )}
+          {currentAct.pattern === 'read-confirm' && (
+            <div className="bg-[#1e293b] border border-[#f59e0b] rounded-xl p-4 text-[#94a3b8] text-sm">
+              ReadConfirm placeholder — Task 5
+            </div>
+          )}
+          {currentAct.pattern === 'type-confirm' && (
+            <div className="bg-[#1e293b] border border-[#ef4444] rounded-xl p-4 text-[#fca5a5] text-sm">
+              TypeConfirm placeholder — Task 6
+            </div>
+          )}
+        </>
       )}
 
       {/* UndoToast — wired in Task 4 */}
       {showUndoToast && (
-        <div className="text-[#64748b] text-xs">UndoToast placeholder</div>
+        <UndoToast
+          onUndo={() => dispatch({ type: 'UNDO_ACT' })}
+          onExpire={() => dispatch({ type: 'ADVANCE_ACT' })}
+        />
       )}
     </div>
   )
