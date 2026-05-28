@@ -4,6 +4,7 @@ import { useReducer, useEffect } from 'react'
 import type { SimulationState, SimulationAction, ScenarioId } from '@/lib/types'
 import { SCENARIOS } from '@/lib/scenarios'
 import { QuickConfirm } from './acts/QuickConfirm'
+import { ReadConfirm } from './acts/ReadConfirm'
 import { UndoToast } from './UndoToast'
 
 const initialState: SimulationState = {
@@ -167,9 +168,14 @@ export function SimulationEngine({ scenarioId }: SimulationEngineProps) {
             />
           )}
           {currentAct.pattern === 'read-confirm' && (
-            <div className="bg-[#1e293b] border border-[#f59e0b] rounded-xl p-4 text-[#94a3b8] text-sm">
-              ReadConfirm placeholder — Task 5
-            </div>
+            <ReadConfirm
+              act={currentAct}
+              scenario={scenario}
+              onConfirm={(detail: string | undefined) =>
+                dispatch({ type: 'CONFIRM_ACT', payload: { act: currentAct, behavioralDetail: detail } })
+              }
+              onCancel={() => dispatch({ type: 'CANCEL_ACT', payload: { act: currentAct } })}
+            />
           )}
           {currentAct.pattern === 'type-confirm' && (
             <div className="bg-[#1e293b] border border-[#ef4444] rounded-xl p-4 text-[#fca5a5] text-sm">
