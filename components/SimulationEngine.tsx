@@ -5,6 +5,7 @@ import type { SimulationState, SimulationAction, ScenarioId } from '@/lib/types'
 import { SCENARIOS } from '@/lib/scenarios'
 import { QuickConfirm } from './acts/QuickConfirm'
 import { ReadConfirm } from './acts/ReadConfirm'
+import { TypeConfirm } from './acts/TypeConfirm'
 import { UndoToast } from './UndoToast'
 
 const initialState: SimulationState = {
@@ -178,9 +179,12 @@ export function SimulationEngine({ scenarioId }: SimulationEngineProps) {
             />
           )}
           {currentAct.pattern === 'type-confirm' && (
-            <div className="bg-[#1e293b] border border-[#ef4444] rounded-xl p-4 text-[#fca5a5] text-sm">
-              TypeConfirm placeholder — Task 6
-            </div>
+            <TypeConfirm
+              act={currentAct}
+              scenario={scenario}
+              onConfirm={() => dispatch({ type: 'CONFIRM_ACT', payload: { act: currentAct } })}
+              onCancel={() => dispatch({ type: 'CANCEL_ACT', payload: { act: currentAct } })}
+            />
           )}
         </>
       )}
