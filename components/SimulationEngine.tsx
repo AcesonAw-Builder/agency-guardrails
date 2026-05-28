@@ -8,6 +8,7 @@ import { ReadConfirm } from './acts/ReadConfirm'
 import { TypeConfirm } from './acts/TypeConfirm'
 import { UndoToast } from './UndoToast'
 import { TransparencyTimeline } from './TransparencyTimeline'
+import { PatternGlossary } from './PatternGlossary'
 
 const initialState: SimulationState = {
   scenario: null,
@@ -127,7 +128,7 @@ export function SimulationEngine({ scenarioId }: SimulationEngineProps) {
     return (
       <div className="space-y-12">
         <TransparencyTimeline history={state.history} scenarioId={scenarioId} />
-        {/* PatternGlossary — Task 8 */}
+        <PatternGlossary />
       </div>
     )
   }
