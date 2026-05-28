@@ -11,8 +11,8 @@ export type Act = {
   stakes: Stakes
   pattern: Pattern
   agentMessage: string
-  confirmPhrase?: string
-  impactPoints?: string[]
+  confirmPhrase?: string  // type-confirm only
+  impactPoints?: string[] // read-confirm only
   irreversible: boolean
 }
 
