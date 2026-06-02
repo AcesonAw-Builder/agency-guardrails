@@ -21,7 +21,7 @@ const PATTERNS = [
     name: 'Type to Confirm',
     firesWhen: 'High-stakes, irreversible',
     principle: 'Deliberate motor action proves intent',
-    citation: 'arxiv 2605.15064 — Scaffolded Friction',
+    citation: 'arxiv 2605.15064 — After the Interface (Human Agency)',
     citationUrl: 'https://arxiv.org/abs/2605.15064',
     color: '#ef4444',
     bgClass: 'bg-[#450a0a22]',
