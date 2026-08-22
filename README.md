@@ -11,7 +11,7 @@ Built for **end users of AI products** — not developers. The thesis, grounded 
 "friction as a feature": proportional friction matched to an action's consequence and reversibility,
 rather than a blanket confirm dialog or silent automation.
 
-## The four patterns
+## The five patterns
 
 The demo runs a 3-act simulation (pick a scenario → the agent attempts three actions of escalating
 stakes) and ends on a transparency timeline + pattern glossary.
@@ -22,6 +22,7 @@ stakes) and ends on a transparency timeline + pattern glossary.
 | **Read + Confirm** | Medium-stakes, reversible | Forced reading creates informed consent |
 | **Type to Confirm** | High-stakes, irreversible | Deliberate motor action proves intent |
 | **Undo Affordance** | After any allowed action | Reversibility as a safety net, not friction |
+| **Confidence Signal** | Before every action | Binary certainty plus a plain-language reason |
 
 These map to the consequence-severity × reversibility model that recurs across the 2026 agentic-UX
 literature (proportional friction; undo as the single most powerful trust mechanism; a persistent
@@ -46,8 +47,9 @@ components/
   SimulationEngine    reducer driving the 3-act flow
   acts/               QuickConfirm · ReadConfirm · TypeConfirm (the three friction tiers)
   UndoToast           countdown undo buffer
-  TransparencyTimeline post-session action-audit log
-  PatternGlossary     the four patterns + citations
+  TransparencyTimeline post-session action-audit log with confidence history
+  PatternGlossary     the five patterns + citations
+  ConfidenceSignal    certainty and plain-language evidence before each action
 lib/                  types.ts · scenarios.ts · utils.ts
 ```
 
@@ -56,6 +58,7 @@ lib/                  types.ts · scenarios.ts · utils.ts
 ```bash
 npm install
 npm run dev      # http://localhost:3000
+npm test         # run the test suite
 npm run build    # production build (compiles + typechecks clean)
 ```
 

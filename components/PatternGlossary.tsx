@@ -35,6 +35,15 @@ const PATTERNS = [
     color: '#6366f1',
     bgClass: 'bg-[#1e1b4b22]',
   },
+  {
+    name: 'Confidence Signal',
+    firesWhen: 'Before every agent action',
+    principle: 'Expose uncertainty in plain language without pretending confidence equals safety.',
+    citation: 'Fuselab Creative — Agent UX 2026',
+    citationUrl: 'https://fuselabcreative.com/ui-design-for-ai-agents/',
+    color: '#38bdf8',
+    bgClass: 'bg-[#0c4a6e22]',
+  },
 ] as const
 
 export function PatternGlossary() {
@@ -45,7 +54,7 @@ export function PatternGlossary() {
           Pattern Glossary
         </div>
         <div className="text-[#f1f5f9] text-sm">
-          The 4 friction patterns used in this simulation
+          The 5 friction patterns used in this simulation
         </div>
       </div>
 
