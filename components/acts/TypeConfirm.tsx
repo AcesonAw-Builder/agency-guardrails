@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { ConfidenceSignal } from '@/components/ConfidenceSignal'
 import type { Act, Scenario } from '@/lib/types'
 
 interface TypeConfirmProps {
@@ -33,6 +34,10 @@ export function TypeConfirm({ act, scenario, onConfirm, onCancel }: TypeConfirmP
       <div className="bg-[#0f172a] rounded-md px-3 py-2.5 mb-3">
         <p className="text-[#94a3b8] text-sm">&ldquo;{act.agentMessage}&rdquo;</p>
         <p className="text-[#ef4444] text-xs mt-1.5">⚠ This cannot be undone</p>
+      </div>
+
+      <div className="mb-3">
+        <ConfidenceSignal confidence={act.confidence} reason={act.confidenceReason} />
       </div>
 
       <div className="mb-4">

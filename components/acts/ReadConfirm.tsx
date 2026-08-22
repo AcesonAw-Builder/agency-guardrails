@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { ConfidenceSignal } from '@/components/ConfidenceSignal'
 import type { Act, Scenario } from '@/lib/types'
 
 interface ReadConfirmProps {
@@ -38,6 +39,10 @@ export function ReadConfirm({ act, scenario, onConfirm, onCancel }: ReadConfirmP
 
       <div className="bg-[#0f172a] rounded-md px-3 py-2.5 mb-3">
         <p className="text-[#94a3b8] text-sm">&ldquo;{act.agentMessage}&rdquo;</p>
+      </div>
+
+      <div className="mb-3">
+        <ConfidenceSignal confidence={act.confidence} reason={act.confidenceReason} />
       </div>
 
       <div className="bg-[#1c1917] border border-[#292524] rounded-md p-3 mb-4">
