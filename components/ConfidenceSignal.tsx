@@ -32,7 +32,7 @@ export function ConfidenceSignal({ confidence, reason }: ConfidenceSignalProps) 
         <span className="text-xs font-semibold text-[#f1f5f9]">{config.label}</span>
       </div>
       <p className="text-xs text-[#cbd5e1]">{reason}</p>
-      <p className="mt-1.5 text-[11px] text-[#64748b]">Confidence reflects certainty, not safety.</p>
+      <p className="mt-1.5 text-[11px] text-[#94a3b8]">Confidence reflects certainty, not safety.</p>
     </aside>
   )
 }
