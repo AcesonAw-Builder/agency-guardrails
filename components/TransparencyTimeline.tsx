@@ -27,6 +27,11 @@ const OUTCOME_CONFIG = {
   },
 }
 
+const CONFIDENCE_CONFIG = {
+  high: { label: 'HIGH CONFIDENCE', className: 'bg-[#064e3b] text-[#6ee7b7]' },
+  low: { label: 'LOW CONFIDENCE', className: 'bg-[#451a03] text-[#fbbf24]' },
+} as const
+
 const PATTERN_LABELS: Record<string, string> = {
   'quick-confirm': 'Quick Confirm',
   'read-confirm': 'Read + Confirm',
@@ -63,6 +68,7 @@ export function TransparencyTimeline({ history }: TransparencyTimelineProps) {
 
         {history.map((record, i) => {
           const cfg = OUTCOME_CONFIG[record.outcome]
+          const confidence = CONFIDENCE_CONFIG[record.confidence]
           const isLast = i === history.length - 1
 
           return (
@@ -85,12 +91,16 @@ export function TransparencyTimeline({ history }: TransparencyTimelineProps) {
                   <span className={`${cfg.badge} text-xs font-bold px-1.5 py-0.5 rounded tracking-wider`}>
                     {cfg.label}
                   </span>
+                  <span className={`${confidence.className} text-xs font-bold px-1.5 py-0.5 rounded tracking-wider`}>
+                    {confidence.label}
+                  </span>
                   <span className="text-[#475569] text-xs">
                     {PATTERN_LABELS[record.pattern]} ·{' '}
                     {record.irreversible ? STAKES_LABELS['high'] : STAKES_LABELS[record.stakes]}
                   </span>
                 </div>
 
+                <div className="text-[#94a3b8] text-xs mt-1.5">{record.confidenceReason}</div>
                 {record.behavioralDetail && (
                   <div className="text-[#475569] text-xs mt-1.5">{record.behavioralDetail}</div>
                 )}
@@ -101,7 +111,7 @@ export function TransparencyTimeline({ history }: TransparencyTimelineProps) {
       </div>
 
       <div className="mt-5 pt-4 border-t border-[#1e293b] flex justify-between items-center">
-        <div className="text-[#475569] text-xs">↓ See the 4 patterns that powered this</div>
+        <div className="text-[#475569] text-xs">↓ See the 5 patterns that powered this</div>
         <a
           href="#pattern-glossary"
           className="bg-[#6366f1] hover:bg-[#4f46e5] text-white text-xs px-3 py-1.5 rounded-md transition-colors"

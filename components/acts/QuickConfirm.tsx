@@ -1,3 +1,4 @@
+import { ConfidenceSignal } from '@/components/ConfidenceSignal'
 import type { Act, Scenario } from '@/lib/types'
 
 interface QuickConfirmProps {
@@ -22,6 +23,10 @@ export function QuickConfirm({ act, scenario, onConfirm, onCancel }: QuickConfir
 
       <div className="bg-[#0f172a] rounded-md px-3 py-2.5 mb-4">
         <p className="text-[#94a3b8] text-sm">&ldquo;{act.agentMessage}&rdquo;</p>
+      </div>
+
+      <div className="mb-3">
+        <ConfidenceSignal confidence={act.confidence} reason={act.confidenceReason} />
       </div>
 
       <div className="flex gap-2">

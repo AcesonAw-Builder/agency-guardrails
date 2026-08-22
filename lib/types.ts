@@ -1,5 +1,6 @@
 export type ActId = 1 | 2 | 3
 export type Stakes = 'low' | 'medium' | 'high'
+export type Confidence = 'high' | 'low'
 export type Pattern = 'quick-confirm' | 'read-confirm' | 'type-confirm'
 export type Outcome = 'allowed' | 'cancelled' | 'undone'
 export type ActState = 'idle' | 'pending' | 'confirmed' | 'cancelled' | 'undone'
@@ -9,6 +10,8 @@ export type ScenarioId = 'file-agent' | 'personal-assistant'
 export type Act = {
   id: ActId
   stakes: Stakes
+  confidence: Confidence
+  confidenceReason: string
   pattern: Pattern
   agentMessage: string
   confirmPhrase?: string  // type-confirm only
@@ -29,6 +32,8 @@ export type ActRecord = {
   outcome: Outcome
   pattern: Pattern
   stakes: Stakes
+  confidence: Confidence
+  confidenceReason: string
   irreversible: boolean
   timestamp: string
   behavioralDetail?: string

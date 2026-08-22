@@ -9,6 +9,8 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
       {
         id: 1,
         stakes: 'low',
+        confidence: 'high',
+        confidenceReason: 'The target file exists and the new name is available.',
         pattern: 'quick-confirm',
         agentMessage: 'Rename draft.md → v1.md',
         irreversible: false,
@@ -16,6 +18,8 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
       {
         id: 2,
         stakes: 'medium',
+        confidence: 'low',
+        confidenceReason: 'Three README links still point to the current file paths.',
         pattern: 'read-confirm',
         agentMessage: 'Archive 12 project files to /archive/2026',
         impactPoints: [
@@ -28,6 +32,8 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
       {
         id: 3,
         stakes: 'high',
+        confidence: 'low',
+        confidenceReason: 'The agent cannot verify whether another service imports these configs.',
         pattern: 'type-confirm',
         agentMessage: 'Permanently delete 3 production config files',
         confirmPhrase: 'delete forever',
@@ -43,6 +49,8 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
       {
         id: 1,
         stakes: 'low',
+        confidence: 'high',
+        confidenceReason: 'The appointment date and reminder time are both explicit.',
         pattern: 'quick-confirm',
         agentMessage: 'Add a reminder for your dentist appointment',
         irreversible: false,
@@ -50,6 +58,8 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
       {
         id: 2,
         stakes: 'medium',
+        confidence: 'low',
+        confidenceReason: 'The proposed time overlaps one recurring meeting on your calendar.',
         pattern: 'read-confirm',
         agentMessage: 'Reschedule your Monday meeting with 3 attendees to Tuesday',
         impactPoints: [
@@ -62,6 +72,8 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
       {
         id: 3,
         stakes: 'high',
+        confidence: 'low',
+        confidenceReason: 'The agent inferred the email tone from prior messages.',
         pattern: 'type-confirm',
         agentMessage: 'Send an email on your behalf to your manager',
         confirmPhrase: 'send now',

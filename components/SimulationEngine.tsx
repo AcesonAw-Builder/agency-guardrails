@@ -37,6 +37,8 @@ function simulationReducer(state: SimulationState, action: SimulationAction): Si
         outcome: 'allowed' as const,
         pattern: act.pattern,
         stakes: act.stakes,
+        confidence: act.confidence,
+        confidenceReason: act.confidenceReason,
         irreversible: act.irreversible,
         timestamp: new Date().toLocaleTimeString(),
         behavioralDetail,
@@ -56,6 +58,8 @@ function simulationReducer(state: SimulationState, action: SimulationAction): Si
         outcome: 'cancelled' as const,
         pattern: act.pattern,
         stakes: act.stakes,
+        confidence: act.confidence,
+        confidenceReason: act.confidenceReason,
         irreversible: act.irreversible,
         timestamp: new Date().toLocaleTimeString(),
         behavioralDetail: act.irreversible
