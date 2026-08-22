@@ -11,6 +11,8 @@ Built for **end users of AI products** — not developers. The thesis, grounded 
 "friction as a feature": proportional friction matched to an action's consequence and reversibility,
 rather than a blanket confirm dialog or silent automation.
 
+Branch protection verification note: this repository uses pull requests plus CI checks on `main`.
+
 ## The five patterns
 
 The demo runs a 3-act simulation (pick a scenario → the agent attempts three actions of escalating
